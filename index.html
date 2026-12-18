@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Chemistry 3202: Demonstration Videos</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --ink:#233847;
+    --deep:#233847;
+    --accent:#4AA647;
+    --accent-dark:#347432;
+    --line:#D6D6D6;
+    --soft:#f4f5f5;
+    --muted:#565656;
+    --bg:#ffffff;
+    --card:#ffffff;
+    --header-ink:#ffffff;
+    --header-muted:#D6D6D6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e8edef;
+      --line:#3a4c59;
+      --soft:#1d2c36;
+      --muted:#b4bec3;
+      --bg:#121d24;
+      --card:#182630;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;overflow-x:clip}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    font-size:1.0625rem;
+  }
+  a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+  @media (prefers-color-scheme: dark){ a{color:#8ccb88} }
+  a:hover{text-decoration-thickness:2px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  /* Slate header band (CDLI logo slate) */
+  .topband{
+    background:var(--deep);
+    color:var(--header-ink);
+  }
+  .topband-inner{
+    max-width:1040px;margin:0 auto;
+    padding:16px 20px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .topband-logo{height:38px;width:auto;display:block;flex-shrink:0}
+  .topband-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .topband-name{font-weight:700;font-size:1.05rem;line-height:1.25;color:#fff}
+  .topband-meta{font-size:.88rem;color:var(--header-muted);line-height:1.3}
+
+  .page-wrap{max-width:1040px;margin:0 auto;padding:20px 20px 40px}
+
+  /* Nav */
+  .site-nav{border-bottom:1px solid var(--line);padding:10px 0 12px;margin-bottom:8px}
+  .nav-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+  .nav-link{
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:6px 10px;font-size:.94rem;font-weight:600;
+    color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;
+    border-bottom:3px solid transparent;border-radius:6px 6px 0 0;
+  }
+  @media (prefers-color-scheme: dark){ .nav-link{color:#8ccb88} }
+  .nav-link:hover{background:var(--soft)}
+  .nav-link[aria-current="page"]{color:var(--ink);text-decoration:none;background:var(--soft);border-bottom:3px solid var(--accent)}
+
+  h1{font-size:clamp(1.9rem,1.3rem + 2.2vw,2.7rem);line-height:1.12;font-weight:800;margin:18px 0 14px;letter-spacing:-.01em;max-width:30ch}
+  h2{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);line-height:1.2;font-weight:700;margin:0 0 12px}
+  p{margin:0 0 14px;max-width:65ch}
+  .page-view[hidden]{display:none}
+  .home-intro{font-size:1.2rem;line-height:1.45;max-width:60ch;margin-bottom:28px}
+
+  /* Home directory */
+  .demo-directory{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:72ch}
+  .demo-directory__item{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;
+    border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;
+  }
+  .step-badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:999px;
+    background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;flex-shrink:0;
+  }
+  .demo-directory__link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:1.02rem;line-height:1.35}
+
+  /* Demo sections as cards */
+  .demo-section{
+    border:1px solid var(--line);border-radius:12px;background:var(--card);
+    padding:20px;margin-top:20px;
+  }
+  .demo-section:first-of-type{margin-top:20px}
+
+  /* Indicator panel: soft background, 4px accent left border */
+  .inset{
+    background:var(--soft);
+    border-left:4px solid var(--accent);
+    border-radius:6px;
+    padding:14px 16px 14px 18px;
+  }
+  .indicator-list{margin:0;padding-left:22px;display:grid;gap:8px}
+  .indicator-list li{line-height:1.5}
+
+  /* Embeds: no scrollbars, auto height handled by players */
+  .embed-shell{
+    width:100%;background:var(--soft);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  .embed-shell iframe{
+    display:block;width:100%;border:0;overflow:hidden;background:#fff;
+  }
+  .check-prompt{margin-bottom:12px}
+
+  @media (max-width:640px){
+    .page-wrap{padding:14px 14px 32px}
+    .topband-inner{padding:14px}
+    .topband-logo{height:32px}
+    .demo-section{padding:16px}
+    .nav-link{font-size:.88rem;padding:6px 8px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+  <header class="topband">
+    <div class="topband-inner">
+      <img class="topband-logo" src="https://cdli-nlschools.github.io/ReviewApps/cdli-logo-white.svg" alt="CDLI">
+      <div class="topband-text">
+        <span class="topband-name">Chemistry 3202: Demonstration Videos</span>
+        <span class="topband-meta">Newfoundland and Labrador</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" id="nav-home" href="#home" aria-current="page" onclick="showPage('home'); return false;">Home</a></li>
+        <li><a class="nav-link" id="nav-demo-1" href="#demo-1" onclick="showPage('demo-1'); return false;">Demo 1: Cobalt Complex</a></li>
+        <li><a class="nav-link" id="nav-demo-2" href="#demo-2" onclick="showPage('demo-2'); return false;">Demo 2: Iron Thiocyanate</a></li>
+        <li><a class="nav-link" id="nav-demo-3" href="#demo-3" onclick="showPage('demo-3'); return false;">Demo 3: Electrolysis of NaI</a></li>
+        <li><a class="nav-link" id="nav-demo-4" href="#demo-4" onclick="showPage('demo-4'); return false;">Demo 4: Electroplating Copper</a></li>
+        <li><a class="nav-link" id="nav-demo-5" href="#demo-5" onclick="showPage('demo-5'); return false;">Demo 5: Electrolysis of Water</a></li>
+        <li><a class="nav-link" id="nav-demo-6" href="#demo-6" onclick="showPage('demo-6'); return false;">Demo 6: Galvanic Cell</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content">
+      <!-- Home Page -->
+      <section id="home" class="page-view is-active" aria-labelledby="home-title">
+        <h1 id="home-title">Chemistry 3202: Demonstration Videos</h1>
+        <p class="home-intro">Short demonstration videos from Chemistry 3202, each with the curriculum indicators it covers, the video, and five practice questions.</p>
+        <ol class="demo-directory">
+          <li class="demo-directory__item">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <a class="demo-directory__link" href="#demo-1" onclick="showPage('demo-1'); return false;">Demo 1: Le Chatelier's Principle, Cobalt Complex</a>
+          </li>
+          <li class="demo-directory__item">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <a class="demo-directory__link" href="#demo-2" onclick="showPage('demo-2'); return false;">Demo 2: Le Chatelier's Principle, Iron Thiocyanate Equilibrium</a>
+          </li>
+          <li class="demo-directory__item">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <a class="demo-directory__link" href="#demo-3" onclick="showPage('demo-3'); return false;">Demo 3: Electrolysis of Sodium Iodide Solution</a>
+          </li>
+          <li class="demo-directory__item">
+            <span class="step-badge" aria-hidden="true">4</span>
+            <a class="demo-directory__link" href="#demo-4" onclick="showPage('demo-4'); return false;">Demo 4: Electroplating Using Copper</a>
+          </li>
+          <li class="demo-directory__item">
+            <span class="step-badge" aria-hidden="true">5</span>
+            <a class="demo-directory__link" href="#demo-5" onclick="showPage('demo-5'); return false;">Demo 5: Electrolysis of Water</a>
+          </li>
+          <li class="demo-directory__item">
+            <span class="step-badge" aria-hidden="true">6</span>
+            <a class="demo-directory__link" href="#demo-6" onclick="showPage('demo-6'); return false;">Demo 6: Galvanic Cell Setup</a>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Page 1 -->
+      <section id="demo-1" class="page-view" hidden aria-labelledby="demo-1-title">
+        <h1 id="demo-1-title">Demo 1: Le Chatelier's Principle, Cobalt Complex</h1>
+
+        <section class="demo-section" aria-labelledby="demo-1-indicators">
+          <h2 id="demo-1-indicators">Curriculum Indicators</h2>
+          <div class="inset">
+            <ul class="indicator-list">
+              <li>CH3202.5.5: Define the concept of dynamic equilibrium as it pertains to reversible chemical reactions</li>
+              <li>CH3202.5.6: Define the concept of equilibrium constant expression as it pertains to chemical systems</li>
+              <li>CH3202.5.7: Explain how different factors affect chemical equilibrium</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-1-video">
+          <h2 id="demo-1-video">Watch the Demonstration</h2>
+          <div class="embed-shell">
+            <iframe class="h5p-frame" data-src="https://nlesd.h5p.com/content/1291352056591440067/embed" width="100%" height="480" scrolling="no" allowfullscreen="allowfullscreen" allow="autoplay *; geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Demo 1: Le Chatelier's Principle, Cobalt Complex" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-1-quiz">
+          <h2 id="demo-1-quiz">Check Your Understanding</h2>
+          <p class="check-prompt">Answer the five questions below.</p>
+          <div class="embed-shell">
+            <iframe class="play-frame" data-src="https://cdli-nlschools.github.io/ReviewApps/play.html?set=3H9JZ4" width="100%" height="560" scrolling="no" title="Practice questions" loading="lazy"></iframe>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page 2 -->
+      <section id="demo-2" class="page-view" hidden aria-labelledby="demo-2-title">
+        <h1 id="demo-2-title">Demo 2: Le Chatelier's Principle, Iron Thiocyanate Equilibrium</h1>
+
+        <section class="demo-section" aria-labelledby="demo-2-indicators">
+          <h2 id="demo-2-indicators">Curriculum Indicators</h2>
+          <div class="inset">
+            <ul class="indicator-list">
+              <li>CH3202.5.5: Define the concept of dynamic equilibrium as it pertains to reversible chemical reactions</li>
+              <li>CH3202.5.6: Define the concept of equilibrium constant expression as it pertains to chemical systems</li>
+              <li>CH3202.5.7: Explain how different factors affect chemical equilibrium</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-2-video">
+          <h2 id="demo-2-video">Watch the Demonstration</h2>
+          <div class="embed-shell">
+            <iframe class="h5p-frame" data-src="https://nlesd.h5p.com/content/1291352057894017317/embed" width="100%" height="480" scrolling="no" allowfullscreen="allowfullscreen" allow="autoplay *; geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Demo 2: Le Chatelier's Principle, Iron Thiocyanate Equilibrium" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-2-quiz">
+          <h2 id="demo-2-quiz">Check Your Understanding</h2>
+          <p class="check-prompt">Answer the five questions below.</p>
+          <div class="embed-shell">
+            <iframe class="play-frame" data-src="https://cdli-nlschools.github.io/ReviewApps/play.html?set=4DPA8H" width="100%" height="560" scrolling="no" title="Practice questions" loading="lazy"></iframe>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page 3 -->
+      <section id="demo-3" class="page-view" hidden aria-labelledby="demo-3-title">
+        <h1 id="demo-3-title">Demo 3: Electrolysis of Sodium Iodide Solution</h1>
+
+        <section class="demo-section" aria-labelledby="demo-3-indicators">
+          <h2 id="demo-3-indicators">Curriculum Indicators</h2>
+          <div class="inset">
+            <ul class="indicator-list">
+              <li>CH3202.8.3: Write and balance half-reactions and net reactions for redox equations</li>
+              <li>CH3202.8.5: Compare galvanic and electrolytic cells in terms of energy efficiency, electron flow/transfer, and chemical change</li>
+              <li>CH3202.8.7: Predict the voltage of various electrochemical cells</li>
+              <li>CH3202.8.8: Explain the processes of electrolysis and electroplating</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-3-video">
+          <h2 id="demo-3-video">Watch the Demonstration</h2>
+          <div class="embed-shell">
+            <iframe class="h5p-frame" data-src="https://nlesd.h5p.com/content/1291352062990374997/embed" width="100%" height="480" scrolling="no" allowfullscreen="allowfullscreen" allow="autoplay *; geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Demo 3: Electrolysis of Sodium Iodide Solution" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-3-quiz">
+          <h2 id="demo-3-quiz">Check Your Understanding</h2>
+          <p class="check-prompt">Answer the five questions below.</p>
+          <div class="embed-shell">
+            <iframe class="play-frame" data-src="https://cdli-nlschools.github.io/ReviewApps/play.html?set=EKHXTG" width="100%" height="560" scrolling="no" title="Practice questions" loading="lazy"></iframe>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page 4 -->
+      <section id="demo-4" class="page-view" hidden aria-labelledby="demo-4-title">
+        <h1 id="demo-4-title">Demo 4: Electroplating Using Copper</h1>
+
+        <section class="demo-section" aria-labelledby="demo-4-indicators">
+          <h2 id="demo-4-indicators">Curriculum Indicators</h2>
+          <div class="inset">
+            <ul class="indicator-list">
+              <li>CH3202.8.4: Illustrate and label the parts of electrochemical cells and explain how they work</li>
+              <li>CH3202.8.8: Explain the processes of electrolysis and electroplating</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-4-video">
+          <h2 id="demo-4-video">Watch the Demonstration</h2>
+          <div class="embed-shell">
+            <iframe class="h5p-frame" data-src="https://nlesd.h5p.com/content/1291352064220702477/embed" width="100%" height="480" scrolling="no" allowfullscreen="allowfullscreen" allow="autoplay *; geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Demo 4: Electroplating Using Copper" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-4-quiz">
+          <h2 id="demo-4-quiz">Check Your Understanding</h2>
+          <p class="check-prompt">Answer the five questions below.</p>
+          <div class="embed-shell">
+            <iframe class="play-frame" data-src="https://cdli-nlschools.github.io/ReviewApps/play.html?set=HQS4RU" width="100%" height="560" scrolling="no" title="Practice questions" loading="lazy"></iframe>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page 5 -->
+      <section id="demo-5" class="page-view" hidden aria-labelledby="demo-5-title">
+        <h1 id="demo-5-title">Demo 5: Electrolysis of Water</h1>
+
+        <section class="demo-section" aria-labelledby="demo-5-indicators">
+          <h2 id="demo-5-indicators">Curriculum Indicators</h2>
+          <div class="inset">
+            <ul class="indicator-list">
+              <li>CH3202.8.5: Compare galvanic and electrolytic cells in terms of energy efficiency, electron flow/transfer, and chemical change</li>
+              <li>CH3202.8.8: Explain the processes of electrolysis and electroplating</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-5-video">
+          <h2 id="demo-5-video">Watch the Demonstration</h2>
+          <div class="embed-shell">
+            <iframe class="h5p-frame" data-src="https://nlesd.h5p.com/content/1291352065545664347/embed" width="100%" height="480" scrolling="no" allowfullscreen="allowfullscreen" allow="autoplay *; geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Demo 5: Electrolysis of Water" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-5-quiz">
+          <h2 id="demo-5-quiz">Check Your Understanding</h2>
+          <p class="check-prompt">Answer the five questions below.</p>
+          <div class="embed-shell">
+            <iframe class="play-frame" data-src="https://cdli-nlschools.github.io/ReviewApps/play.html?set=UTCWDK" width="100%" height="560" scrolling="no" title="Practice questions" loading="lazy"></iframe>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page 6 -->
+      <section id="demo-6" class="page-view" hidden aria-labelledby="demo-6-title">
+        <h1 id="demo-6-title">Demo 6: Galvanic Cell Setup</h1>
+
+        <section class="demo-section" aria-labelledby="demo-6-indicators">
+          <h2 id="demo-6-indicators">Curriculum Indicators</h2>
+          <div class="inset">
+            <ul class="indicator-list">
+              <li>CH3202.8.4: Illustrate and label the parts of electrochemical cells and explain how they work</li>
+              <li>CH3202.8.5: Compare galvanic and electrolytic cells in terms of energy efficiency, electron flow/transfer, and chemical change</li>
+              <li>CH3202.8.7: Predict the voltage of various electrochemical cells</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-6-video">
+          <h2 id="demo-6-video">Watch the Demonstration</h2>
+          <div class="embed-shell">
+            <iframe class="h5p-frame" data-src="https://nlesd.h5p.com/content/1291352066926705877/embed" width="100%" height="480" scrolling="no" allowfullscreen="allowfullscreen" allow="autoplay *; geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Demo 6: Galvanic Cell Setup" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-6-quiz">
+          <h2 id="demo-6-quiz">Check Your Understanding</h2>
+          <p class="check-prompt">Answer the five questions below.</p>
+          <div class="embed-shell">
+            <iframe class="play-frame" data-src="https://cdli-nlschools.github.io/ReviewApps/play.html?set=P4QP9Z" width="100%" height="560" scrolling="no" title="Practice questions" loading="lazy"></iframe>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var PAGE_IDS = ["home", "demo-1", "demo-2", "demo-3", "demo-4", "demo-5", "demo-6"];
+    var PAGE_TITLES = {
+      "home": "Chemistry 3202: Demonstration Videos",
+      "demo-1": "Demo 1: Le Chatelier's Principle, Cobalt Complex - Chemistry 3202",
+      "demo-2": "Demo 2: Le Chatelier's Principle, Iron Thiocyanate Equilibrium - Chemistry 3202",
+      "demo-3": "Demo 3: Electrolysis of Sodium Iodide Solution - Chemistry 3202",
+      "demo-4": "Demo 4: Electroplating Using Copper - Chemistry 3202",
+      "demo-5": "Demo 5: Electrolysis of Water - Chemistry 3202",
+      "demo-6": "Demo 6: Galvanic Cell Setup - Chemistry 3202"
+    };
+
+    function ensureIframesLoaded(viewEl) {
+      if (!viewEl) return;
+      var frames = viewEl.querySelectorAll("iframe[data-src]");
+      for (var i = 0; i < frames.length; i += 1) {
+        var f = frames[i];
+        if (!f.getAttribute("src")) {
+          f.setAttribute("src", f.getAttribute("data-src"));
+        }
+      }
+    }
+
+    function showPage(pageId, updateHash) {
+      var targetId = PAGE_IDS.indexOf(pageId) !== -1 ? pageId : "home";
+
+      for (var i = 0; i < PAGE_IDS.length; i += 1) {
+        var id = PAGE_IDS[i];
+        var viewEl = document.getElementById(id);
+        var navEl = document.getElementById("nav-" + id);
+        var isTarget = id === targetId;
+
+        if (viewEl) {
+          viewEl.hidden = !isTarget;
+          if (isTarget) {
+            viewEl.classList.add("is-active");
+            ensureIframesLoaded(viewEl);
+          } else {
+            viewEl.classList.remove("is-active");
+          }
+        }
+
+        if (navEl) {
+          if (isTarget) {
+            navEl.setAttribute("aria-current", "page");
+          } else {
+            navEl.removeAttribute("aria-current");
+          }
+        }
+      }
+
+      if (PAGE_TITLES[targetId]) {
+        document.title = PAGE_TITLES[targetId];
+      }
+
+      if (updateHash !== false && window.location.hash !== "#" + targetId) {
+        try {
+          history.replaceState(null, "", "#" + targetId);
+        } catch (err) {
+          window.location.hash = targetId;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function syncFromHash() {
+      var rawHash = window.location.hash ? window.location.hash.slice(1) : "home";
+      var targetId = PAGE_IDS.indexOf(rawHash) !== -1 ? rawHash : "home";
+      showPage(targetId, false);
+    }
+
+    window.addEventListener("hashchange", syncFromHash);
+    document.addEventListener("DOMContentLoaded", syncFromHash);
+
+    /* Review Apps play.html auto-height: it posts its content height after every render. */
+    window.addEventListener("message", function (ev) {
+      var d = ev.data;
+      if (!d || d.type !== "ra-play-height") return;
+      var h = Number(d.height);
+      if (!h || !isFinite(h)) return;
+      var frames = document.querySelectorAll("iframe.play-frame");
+      for (var i = 0; i < frames.length; i += 1) {
+        if (frames[i].contentWindow === ev.source) {
+          frames[i].style.height = (h + 2) + "px";
+          frames[i].setAttribute("height", String(Math.round(h + 2)));
+          break;
+        }
+      }
+    });
+  </script>
+  <script src="https://nlesd.h5p.com/js/h5p-resizer.js" charset="UTF-8"></script>
+</body>
+</html>
